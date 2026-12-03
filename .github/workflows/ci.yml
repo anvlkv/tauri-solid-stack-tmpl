@@ -9,6 +9,11 @@ permissions:
   contents: read
   pull-requests: read
 
+# The template ships no lock file (its package name is invalid until
+# `init-template.mjs` runs), so jobs install with `npm install` and omit
+# `cache: npm` — which fails without a lock file. Once a generated repo commits
+# `package-lock.json`, add `cache: npm` back to each `setup-node` step.
+
 jobs:
   # A generated app passes this; the template repo itself fails with a clear
   # message until `node scripts/init-template.mjs` has run.
@@ -71,7 +76,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       # The template ships no lock file; the first install creates one. Commit it
       # and switch this to `npm ci`.
       - run: npm install
@@ -102,7 +106,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm install
       - run: npm run check:landing
       - run: npm run build:landing
@@ -133,7 +136,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -186,7 +188,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:

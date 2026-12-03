@@ -19,6 +19,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# No lock file ships with the template; omit `cache: npm` until a generated
+# repo commits `package-lock.json`.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +29,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm install
       - run: npm run check:landing
       - run: npm run build:landing

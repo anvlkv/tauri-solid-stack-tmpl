@@ -8,6 +8,8 @@ on:
 permissions:
   contents: write
 
+# No lock file ships with the template; omit `cache: npm` until a generated
+# repo commits `package-lock.json`.
 jobs:
   release:
     name: Build (${{ matrix.os }})
@@ -33,7 +35,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
