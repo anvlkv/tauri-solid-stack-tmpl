@@ -39,6 +39,17 @@ npm run tauri dev
 
 Commit the two generated identity files with the rest of the scaffold.
 
+## Repository setup
+
+Two one-time settings in the generated repo:
+
+- **GitHub Pages** — Settings → Pages → Source: **GitHub Actions**. Without it,
+  the `Landing` workflow's deploy step fails with `Ensure GitHub Pages has been
+  enabled` (the build job still succeeds).
+- **No lock file ships** — CI installs with `npm install`. Once you commit
+  `package-lock.json`, switch CI to `npm ci` and add `cache: npm` back to each
+  `setup-node` step.
+
 ## What is included
 
 | Area                                     | Where                                                      |
@@ -86,8 +97,9 @@ npm run test:e2e
 
 ## Icons
 
-`src-tauri/icons/icon.png` is a placeholder. Replace it and regenerate the bundle
-icons:
+The full icon set is checked in (`icon.ico` for Windows, `icon.icns` for macOS,
+and the PNG logos) because `tauri build` needs `icon.ico` on Windows. The source
+is a placeholder — replace it and regenerate everything:
 
 ```sh
 npm run tauri icon path/to/icon.png
