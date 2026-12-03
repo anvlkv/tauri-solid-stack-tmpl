@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  "entry": ["index.html", "e2e/specs/**/*.spec.ts", "e2e/support/localeHook.ts"],
+  "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "scripts/**/*.{ts,mjs}", "*.ts"],
+  "ignoreWorkspaces": ["landing"],
+  "ignore": ["src/bindings/**"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": ["@wdio/local-runner"],
+}

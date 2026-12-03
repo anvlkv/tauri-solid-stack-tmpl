@@ -1,0 +1,13 @@
+node_modules
+dist
+landing
+landing/dist
+src-tauri/target
+src-tauri/gen
+src/bindings
+e2e/artifacts
+package-lock.json
+docs
+# Markdown is excluded because the template tokens (`__APP_NAME__`) are parsed
+# as emphasis by Prettier's Markdown formatter and would be rewritten.
+*.md

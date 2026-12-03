@@ -1,0 +1,10 @@
+menu-file = File
+menu-file-new-window = New Window
+menu-file-close = Close Window
+menu-edit = Edit
+menu-view = View
+menu-window = Window
+menu-view-language = Language
+menu-help = Help
+menu-help-shortcuts = Keyboard Shortcuts
+menu-help-about = About

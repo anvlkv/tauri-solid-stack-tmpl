@@ -1,0 +1,10 @@
+menu-file = 文件
+menu-file-new-window = 新建窗口
+menu-file-close = 关闭窗口
+menu-edit = 编辑
+menu-view = 视图
+menu-window = 窗口
+menu-view-language = 语言
+menu-help = 帮助
+menu-help-shortcuts = 键盘快捷键
+menu-help-about = 关于

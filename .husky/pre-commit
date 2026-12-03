@@ -1,0 +1,2 @@
+# Fast checks over the staged files only. The full gate runs on push and in CI.
+npx lint-staged

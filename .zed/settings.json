@@ -1,0 +1,11 @@
+{
+  // ESLint's CLI exposes "ignored file" only as a flag; silence that one report
+  // for the generated bindings tree. Real lint findings are unaffected.
+  "lsp": {
+    "eslint": {
+      "settings": {
+        "onIgnoredFiles": "off"
+      }
+    }
+  }
+}

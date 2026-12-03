@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="__APP_NAME__" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <!-- Classic script, before the module graph: normalises a `C` locale so a
+         headless WebView cannot throw from `Intl` at module scope. -->
+    <script src="/locale.js"></script>
+    <title>__APP_NAME__</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script src="/src/index.tsx" type="module"></script>
+  </body>
+</html>

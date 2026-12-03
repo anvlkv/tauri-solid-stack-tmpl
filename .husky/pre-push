@@ -1,0 +1,2 @@
+# The whole maid: format, lint, size, duplication, dead code, Rust lints.
+npm run maid

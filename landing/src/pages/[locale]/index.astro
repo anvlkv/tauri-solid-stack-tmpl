@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import { locales, tl } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale ?? "en";
+const t = tl(locale);
+---
+
+<Base locale={locale}>
+  <main>
+    <h1>{t.title}</h1>
+    <p class="tagline">{t.tagline}</p>
+    <a class="cta" href="__APP_REPO__#readme">{t.cta}</a>
+
+    <h2>{t.featuresTitle}</h2>
+    <ul>
+      <li>{t.feature1}</li>
+      <li>{t.feature2}</li>
+      <li>{t.feature3}</li>
+    </ul>
+  </main>
+</Base>

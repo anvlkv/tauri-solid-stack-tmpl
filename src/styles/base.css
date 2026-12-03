@@ -1,0 +1,118 @@
+:root {
+  /* UI-scale-aware layout density. Font scale uses `--ui-scale`, never CSS zoom. */
+  --space-tight: calc(4px * var(--ui-scale, 1));
+  --space: calc(8px * var(--ui-scale, 1));
+  --space-wide: calc(14px * var(--ui-scale, 1));
+  --tab-strip-height: calc(30px * var(--ui-scale, 1));
+
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: calc(16px * var(--ui-scale, 1));
+  line-height: 1.4;
+  color: var(--fg);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Script-aware typography: `html[lang]` switches the UI language. */
+html[lang="zh-CN"],
+html[lang="zh-CN"] body {
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Inter, Avenir, Helvetica,
+    Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Theme palette: `data-theme` selects the base; a theme overlays more properties. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --panel: #1f1f1f;
+  --panel-2: #252525;
+  --panel-3: #2b2b2b;
+  --control: #333333;
+  --control-hover: #3f3f3f;
+  --track: #1a1a1a;
+  --splitter: #1c1c1c;
+
+  --border: #3c3c3c;
+  --border-strong: #4a4a4a;
+
+  --fg: #e6e6e6;
+  --fg-strong: #d6d6d6;
+  --fg-dim: #a9a9a9;
+  --fg-muted: #939393;
+  --fg-faint: #7a7a7a;
+
+  --accent: #5898ff;
+  --accent-2: #6ea8ff;
+  --accent-soft-fg: #d6e4ff;
+  --danger: #ff7b72;
+
+  --scroll-thumb: #454545;
+  --scroll-thumb-hover: #5c5c5c;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --overlay: rgba(20, 20, 20, 0.55);
+  --tooltip-bg: rgba(24, 24, 24, 0.96);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f0f1f4;
+  --panel: #ffffff;
+  --panel-2: #f7f8fa;
+  --panel-3: #ffffff;
+  --control: #e8eaee;
+  --control-hover: #dde1e7;
+  --track: #e2e5ea;
+  --splitter: #e6e8ec;
+
+  --border: #d8dce2;
+  --border-strong: #c3c9d1;
+
+  --fg: #1f2328;
+  --fg-strong: #2a2f36;
+  --fg-dim: #5a616b;
+  --fg-muted: #636b76;
+  --fg-faint: #828a94;
+
+  --accent: #2f6fd0;
+  --accent-2: #2f6fd0;
+  --accent-soft-fg: #1b3a6b;
+  --danger: #c8362b;
+
+  --scroll-thumb: #c3c9d1;
+  --scroll-thumb-hover: #aab1bb;
+  --shadow: rgba(0, 0, 0, 0.16);
+  --overlay: rgba(255, 255, 255, 0.6);
+  --tooltip-bg: rgba(255, 255, 255, 0.98);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

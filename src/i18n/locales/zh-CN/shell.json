@@ -1,0 +1,61 @@
+{
+  "toolbar": {
+    "newWindow": "新建窗口",
+    "theme": "主题",
+    "about": "关于",
+    "toggleSidebar": "切换侧边栏"
+  },
+  "theme": {
+    "auto": "跟随系统",
+    "dark": "深色",
+    "light": "浅色"
+  },
+  "sidebar": {
+    "title": "视图"
+  },
+  "views": {
+    "overview": "概览",
+    "settings": "设置"
+  },
+  "workbench": {
+    "watermarkTitle": "未打开视图",
+    "watermarkHint": "从侧边栏选择一个视图。",
+    "menu": {
+      "popOut": "弹出到窗口",
+      "closeTab": "关闭标签页"
+    }
+  },
+  "overview": {
+    "title": "概览",
+    "body": "这是一个最小的 Tauri + SolidJS 外壳：固定区域、停靠标签页、原生窗口、主题与本地化。"
+  },
+  "settings": {
+    "title": "设置",
+    "scale": "界面缩放",
+    "decrease": "缩小",
+    "increase": "放大",
+    "reset": "重置",
+    "theme": "主题",
+    "window": "当前窗口"
+  },
+  "about": {
+    "title": "关于",
+    "version": "版本",
+    "identifier": "包标识符",
+    "close": "关闭",
+    "body": "使用 Tauri 2 与 SolidJS 构建。"
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "newWindow": "新建窗口",
+    "closeWindow": "关闭窗口",
+    "toggleSidebar": "切换侧边栏",
+    "openOverview": "打开概览",
+    "openSettings": "打开设置",
+    "popOut": "将当前标签页弹出"
+  },
+  "status": {
+    "ready": "就绪",
+    "window": "窗口"
+  }
+}

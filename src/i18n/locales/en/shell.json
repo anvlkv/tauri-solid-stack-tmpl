@@ -1,0 +1,61 @@
+{
+  "toolbar": {
+    "newWindow": "New window",
+    "theme": "Theme",
+    "about": "About",
+    "toggleSidebar": "Toggle sidebar"
+  },
+  "theme": {
+    "auto": "System",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "sidebar": {
+    "title": "Views"
+  },
+  "views": {
+    "overview": "Overview",
+    "settings": "Settings"
+  },
+  "workbench": {
+    "watermarkTitle": "No views open",
+    "watermarkHint": "Pick a view from the sidebar.",
+    "menu": {
+      "popOut": "Pop out",
+      "closeTab": "Close tab"
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "body": "This is a minimal Tauri + SolidJS shell: fixed regions, docked tabs, native windows, themes and localisation."
+  },
+  "settings": {
+    "title": "Settings",
+    "scale": "Interface scale",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "reset": "Reset",
+    "theme": "Theme",
+    "window": "This window"
+  },
+  "about": {
+    "title": "About",
+    "version": "Version",
+    "identifier": "Bundle identifier",
+    "close": "Close",
+    "body": "Built with Tauri 2 and SolidJS."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "newWindow": "New window",
+    "closeWindow": "Close window",
+    "toggleSidebar": "Toggle sidebar",
+    "openOverview": "Open Overview",
+    "openSettings": "Open Settings",
+    "popOut": "Pop out the focused tab"
+  },
+  "status": {
+    "ready": "Ready",
+    "window": "Window"
+  }
+}

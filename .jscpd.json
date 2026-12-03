@@ -1,0 +1,18 @@
+{
+  "min-tokens": 70,
+  "threshold": 0.01,
+  "gitignore": true,
+  "reporters": ["console"],
+  "format": ["typescript", "tsx", "javascript", "jsx", "css", "rust"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/src/bindings/**",
+    "**/dist/**",
+    "**/landing/**",
+    "**/src-tauri/target/**",
+    "**/src-tauri/gen/**",
+    "**/e2e/artifacts/**",
+    "**/*.md",
+    "**/package-lock.json"
+  ]
+}
