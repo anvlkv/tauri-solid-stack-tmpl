@@ -1,3 +1,7 @@
 ---
-return Astro.redirect("/en/");
+// `BASE_URL` mirrors `base` (`/` or `/<repo>`); ensure a trailing slash so the
+// redirect lands under the GitHub project-pages base, not the domain root.
+const raw = import.meta.env.BASE_URL;
+const base = raw.endsWith("/") ? raw : `${raw}/`;
+return Astro.redirect(`${base}en/`);
 ---

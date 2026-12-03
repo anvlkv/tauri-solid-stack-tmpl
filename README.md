@@ -8,6 +8,12 @@ landing, and a docs structure.
 > **does not compile until you initialise it.** Two modules import generated
 > identity files that only the setup script writes.
 
+A generated, initialised copy lives at
+[`anvlkv/tauri-solid-stack-smoke`](https://github.com/anvlkv/tauri-solid-stack-smoke)
+with its landing deployed at
+<https://anvlkv.github.io/tauri-solid-stack-smoke/en/> — use it to see the
+finished scaffolding and a passing CI run.
+
 ## Create your app
 
 ```sh

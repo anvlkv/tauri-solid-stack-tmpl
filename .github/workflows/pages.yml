@@ -31,7 +31,10 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run check:landing
-      - run: npm run build:landing
+      - name: Build the landing under the project-pages base
+        run: npm run build:landing
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: landing/dist
