@@ -9,8 +9,12 @@
  *
  * The template cannot compile until this runs: `src/lib/identity.ts` and
  * `src-tauri/src/identity.rs` import generated files this script writes.
+ *
+ * It also removes the scaffolding that only matters while this is a template:
+ * the vendored `.agents/` skills, the init/check scripts, the `template` CI job,
+ * and the template-only sections of `README.md` / `AGENTS.md`.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import process from "node:process";
@@ -25,6 +29,14 @@ const TOKENS = [
   "__APP_AUTHOR__",
   "__APP_REPO__",
   "__APP_YEAR__",
+];
+
+/** Files and directories that exist only to author the template. */
+const TEMPLATE_ONLY = [
+  ".agents",
+  "scripts/init-template.mjs",
+  "scripts/check-template.mjs",
+  "scripts/template-files.mjs",
 ];
 
 function readArgs(argv) {
@@ -62,6 +74,92 @@ async function ask(question, fallback) {
   const answer = (await rl.question(`${question}${fallback ? ` [${fallback}]` : ""}: `)).trim();
   rl.close();
   return answer || fallback || "";
+}
+
+function readText(rel) {
+  const file = join(ROOT, rel);
+  return existsSync(file) ? readFileSync(file, "utf8") : null;
+}
+
+function writeText(rel, text) {
+  writeFileSync(join(ROOT, rel), text);
+}
+
+/** Remove an `<!-- template:remove:start --> … <!-- template:remove:end -->` block. */
+function stripTemplateBlocks(text) {
+  return text.replace(
+    /<!--\s*template:remove:start\s*-->[\s\S]*?<!--\s*template:remove:end\s*-->\n?/g,
+    "",
+  );
+}
+
+function finalisePackageJson() {
+  const before = readText("package.json");
+  if (before == null) return;
+  const after = before
+    .replace(/\n {4}"init": "node scripts\/init-template\.mjs",/, "")
+    .replace(/\n {4}"check:template": "node scripts\/check-template\.mjs",/, "")
+    .replace(/,\n {4}"pretypecheck": "npm run check:template"/, "")
+    .replace(" desktop template.", " desktop app.");
+  writeText("package.json", after);
+}
+
+function finaliseCi() {
+  const before = readText(".github/workflows/ci.yml");
+  if (before == null) return;
+  const after = before
+    .replace(
+      /\n {2}# A generated app passes this;[\s\S]*?\n {6}- run: node scripts\/check-template\.mjs\n/,
+      "",
+    )
+    .replaceAll("needs: [changes, template]", "needs: changes")
+    .replaceAll(" && needs.template.result == 'success'", "")
+    .replace(
+      "# The template ships no lock file (its package name is invalid until\n# `init-template.mjs` runs), so jobs install with `npm install` and omit\n# `cache: npm` — which fails without a lock file. Once a generated repo commits\n# `package-lock.json`, add `cache: npm` back to each `setup-node` step.",
+      "# No lock file is committed yet, so jobs install with `npm install` and omit\n# `cache: npm` — which fails without a lock file. Once you commit\n# `package-lock.json`, add `cache: npm` back to each `setup-node` step.",
+    )
+    .replace(
+      "# The template ships no lock file; the first install creates one. Commit it",
+      "# No lock file is committed; the first install creates one. Commit it",
+    );
+  writeText(".github/workflows/ci.yml", after);
+}
+
+function finaliseAgents() {
+  const before = readText("AGENTS.md");
+  if (before == null) return;
+  const after = before
+    .replace(/\n## First run\n[\s\S]*?(?=\n## Workflow\n)/, "\n")
+    .replace(
+      /Load via the `skill` tool before working in that area\. The skills are vendored in\n`\.agents\/skills\/`[^\n]*/,
+      "Load via the `skill` tool before working in that area.",
+    )
+    .replace(
+      /\n- \*\*Placeholders:\*\*[\s\S]*?Never reintroduce the template's original name\.\n/,
+      "\n",
+    )
+    .replace(
+      "└── scripts/             init, template check, file-size budget",
+      "└── scripts/             file-size budget",
+    );
+  writeText("AGENTS.md", after);
+}
+
+function finaliseReadme() {
+  const before = readText("README.md");
+  if (before == null) return;
+  writeText("README.md", stripTemplateBlocks(before).replace(/\n{3,}/g, "\n\n"));
+}
+
+function finalise() {
+  for (const rel of TEMPLATE_ONLY) {
+    const target = join(ROOT, rel);
+    if (existsSync(target)) rmSync(target, { recursive: true, force: true });
+  }
+  finalisePackageJson();
+  finaliseCi();
+  finaliseAgents();
+  finaliseReadme();
 }
 
 async function main() {
@@ -121,8 +219,11 @@ pub const APP_BUNDLE_ID: &str = ${JSON.stringify(bundleId)};
 `;
   writeFileSync(join(ROOT, "src-tauri/src/identity.generated.rs"), generatedRs);
 
+  finalise();
+
   console.log(`\nInitialised ${name} (${slug}). ${changed} file(s) rewritten.`);
   console.log("Generated src/lib/identity.generated.ts and src-tauri/src/identity.generated.rs.");
+  console.log("Removed the template-only skills, scripts, CI job and docs sections.");
   console.log("\nNext:");
   console.log("  npm install");
   console.log("  npm run typecheck && npm run test:unit");

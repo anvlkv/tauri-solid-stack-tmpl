@@ -4,6 +4,7 @@ A Tauri 2 + SolidJS desktop app template: native windows, docked tabs, themes,
 English/Simplified Chinese localisation, unit + E2E tests, Husky gates, an Astro
 landing, and a docs structure.
 
+<!-- template:remove:start -->
 > **This is a template repo.** The code carries `__APP_*__` placeholders and
 > **does not compile until you initialise it.** Two modules import generated
 > identity files that only the setup script writes.
@@ -13,7 +14,9 @@ A generated, initialised copy lives at
 with its landing deployed at
 <https://anvlkv.github.io/tauri-solid-stack-smoke/en/> — use it to see the
 finished scaffolding and a passing CI run.
+<!-- template:remove:end -->
 
+<!-- template:remove:start -->
 ## Create your app
 
 ```sh
@@ -44,6 +47,7 @@ npm run tauri dev
 ```
 
 Commit the two generated identity files with the rest of the scaffold.
+<!-- template:remove:end -->
 
 ## Repository setup
 
