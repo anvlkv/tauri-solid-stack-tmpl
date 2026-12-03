@@ -11,8 +11,9 @@
  * `src-tauri/src/identity.rs` import generated files this script writes.
  *
  * It also removes the scaffolding that only matters while this is a template:
- * the vendored `.agents/` skills, the init/check scripts, the `template` CI job,
- * and the template-only sections of `README.md` / `AGENTS.md`.
+ * the init/check scripts, the `template` CI job, the `AGENTS.md` "First run"
+ * note, and the template-only sections of `README.md`. The vendored
+ * `.agents/skills/` stay — they serve the generated app too.
  */
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -33,7 +34,6 @@ const TOKENS = [
 
 /** Files and directories that exist only to author the template. */
 const TEMPLATE_ONLY = [
-  ".agents",
   "scripts/init-template.mjs",
   "scripts/check-template.mjs",
   "scripts/template-files.mjs",
@@ -131,14 +131,6 @@ function finaliseAgents() {
   const after = before
     .replace(/\n## First run\n[\s\S]*?(?=\n## Workflow\n)/, "\n")
     .replace(
-      /Load via the `skill` tool before working in that area\. The skills are vendored in\n`\.agents\/skills\/`[^\n]*/,
-      "Load via the `skill` tool before working in that area.",
-    )
-    .replace(
-      /\n- \*\*Placeholders:\*\*[\s\S]*?Never reintroduce the template's original name\.\n/,
-      "\n",
-    )
-    .replace(
       "└── scripts/             init, template check, file-size budget",
       "└── scripts/             file-size budget",
     );
@@ -223,7 +215,7 @@ pub const APP_BUNDLE_ID: &str = ${JSON.stringify(bundleId)};
 
   console.log(`\nInitialised ${name} (${slug}). ${changed} file(s) rewritten.`);
   console.log("Generated src/lib/identity.generated.ts and src-tauri/src/identity.generated.rs.");
-  console.log("Removed the template-only skills, scripts, CI job and docs sections.");
+  console.log("Removed the template-only scripts, CI job and docs sections.");
   console.log("\nNext:");
   console.log("  npm install");
   console.log("  npm run typecheck && npm run test:unit");
